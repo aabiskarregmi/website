@@ -286,3 +286,66 @@ h1, h2, .brand { font-family: "IM Fell English SC", "IM Fell English", Georgia, 
 .social-list a:hover, .icon-link:hover { color: var(--pen); border-color: var(--pen); }
 .text-link { color: var(--pen); }
 ::selection { background: rgba(196, 141, 74, 0.45); }
+
+/* ── Human handwriting (Einstein-style) ───────────────── */
+body {
+  font-family: "La Belle Aurore", Caveat, cursive;
+  font-size: 1.22rem;
+  line-height: 1.75;
+}
+h1, h2, .brand, .panel h3, .project-card h3, .timeline h3,
+.button, .hero-stats strong, .project-index, .process-list li::before {
+  font-family: "La Belle Aurore", Caveat, cursive;
+  font-weight: 400;
+}
+.hero h1 { font-size: clamp(3.2rem, 9vw, 6.2rem); transform: rotate(-1deg); }
+.section-heading h2, .contact h2 { font-size: clamp(2.3rem, 5.6vw, 3.6rem); transform: rotate(-0.6deg); }
+.brand { font-size: 1.7rem; }
+.brand small, .hero-meta, .project-kind, .chip-list li, .site-header nav a, .footer-inner {
+  font-family: "La Belle Aurore", Caveat, cursive;
+}
+.hero-meta, .project-kind { text-transform: none; letter-spacing: 0.02em; font-size: 1.05rem; }
+.quote-card p { font-family: "La Belle Aurore", Caveat, cursive; font-style: normal; }
+
+/* ── Messy Einstein notebook ──────────────────────────── */
+.hero { position: relative; }
+.hero::after {
+  content: "E = mc²   ∫ F·ds   Δx·Δp ≥ ħ/2   ψ(x,t) = ?   ∑ F = ma";
+  position: absolute; right: clamp(0.5rem, 4vw, 3rem); bottom: 1.2rem;
+  font-family: Caveat, cursive; font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  color: rgba(90, 64, 35, 0.55); transform: rotate(-3deg); pointer-events: none;
+}
+.hero-content { transform: rotate(-0.4deg); }
+.section-heading { position: relative; }
+.section-heading::after {
+  content: "∴ ∎  ~ check again!"; position: absolute; right: 0; top: -0.6rem;
+  font-family: Caveat, cursive; font-size: 1.25rem; color: rgba(122, 46, 29, 0.6);
+  transform: rotate(2.5deg); pointer-events: none;
+}
+.dhruva-grid > *:nth-child(1), .project-grid > *:nth-child(1), .skill-grid > *:nth-child(1) { transform: rotate(-1.1deg) translateY(4px); }
+.dhruva-grid > *:nth-child(2), .project-grid > *:nth-child(2), .skill-grid > *:nth-child(2) { transform: rotate(0.8deg) translateY(-5px); }
+.dhruva-grid > *:nth-child(3), .project-grid > *:nth-child(3), .skill-grid > *:nth-child(3) { transform: rotate(-0.6deg) translateY(7px); }
+.panel, .project-card { position: relative; }
+.project-card::before, .panel::before {
+  content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(214, 186, 130, 0.55); border-left: 1px dashed rgba(90,64,35,.35); border-right: 1px dashed rgba(90,64,35,.35);
+}
+.chip-list li:nth-child(odd) { transform: rotate(-1.4deg); }
+.chip-list li:nth-child(even) { transform: rotate(1.2deg) translateY(1px); }
+.tick-list li:nth-child(odd) { transform: rotate(-0.3deg); }
+.tick-list li:nth-child(even) { transform: rotate(0.25deg); }
+.timeline li:nth-child(odd) { transform: rotate(-0.35deg); }
+.timeline li:nth-child(even) { transform: rotate(0.3deg); }
+.project-sketch { transform: rotate(-1.6deg); }
+.sketch-home { transform: rotate(1.3deg); }
+.sketch-mouse { transform: rotate(-0.8deg); }
+.hero-tagline, .section-lead { text-decoration: underline wavy rgba(122,46,29,0.35) 1.5px; text-underline-offset: 6px; }
+.social-list li:nth-child(odd) { transform: rotate(-3deg) translateY(2px); }
+.social-list li:nth-child(even) { transform: rotate(2.5deg); }
+.contact h2 { transform: rotate(-1.2deg); }
+.dhruva-context { transform: rotate(-0.5deg); }
+.quote-card { transform: rotate(0.7deg); }
+.education-card:nth-of-type(odd) { transform: rotate(-0.6deg); }
+.site-footer { transform: rotate(-0.2deg); }
+@media (max-width: 720px) { .hero::after { display: none; } .section-heading::after { display: none; } }
