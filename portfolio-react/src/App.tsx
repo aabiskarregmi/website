@@ -72,8 +72,7 @@ type Project = {
   stack: string[];
   href: string;
   accent: string;
-  image?: string;
-  imageAlt?: string;
+  sketch: 'helmet' | 'home' | 'mouse';
 };
 
 const PROJECTS: Project[] = [
@@ -91,25 +90,26 @@ const PROJECTS: Project[] = [
     ],
     stack: ['ESP32', 'MAX30102', 'MLX90614', 'MPU-9250', 'WebSocket', 'Node.js', 'MySQL'],
     href: 'https://github.com/aabiskarregmi/safetronics',
-    accent: '#f59e0b',
+    accent: '#e11d48',
+    sketch: 'helmet',
   },
   {
     index: '02',
     name: 'Smart Home Automation & Energy Monitoring',
-    kind: 'Smart home · Embedded + mobile',
+    kind: 'IoT system · Firmware to cloud',
     summary:
-      'A complete home control system — a Flutter app, ESP32 hardware and a realtime cloud backend — for switching household loads from anywhere and keeping an eye on how the home uses energy.',
+      'A complete IoT system I worked on — ESP32 firmware and a custom PCB in the home, a Node.js backend in the cloud, and a mobile app to control loads and watch energy use live.',
     points: [
-      'Real-time multi-room control of lights, refrigerator, air conditioning and main power',
-      'Flutter app (Android & iOS) synced instantly through Firebase Realtime Database',
-      'ESP32 running MicroPython drives the hardware layer, room by room',
-      'Energy monitoring of household loads, so consumption is visible instead of guessed',
+      'Live energy telemetry — voltage, current, power, frequency and power factor over MQTT',
+      'Relay control with schedules and automation rules (e.g. cut a load when power spikes)',
+      'Energy history, graphs and cost summaries with slab-based tariff settings',
+      'Node.js + Express + MongoDB backend with Socket.IO realtime updates and alerts',
+      'Custom KiCad PCB design for the hardware',
     ],
-    stack: ['Flutter', 'ESP32', 'MicroPython', 'Firebase', 'Realtime Database'],
-    href: 'https://github.com/aabiskarregmi/home_automation',
-    accent: '#2dd4bf',
-    image: '/projects/home-automation.jpg',
-    imageAlt: 'ESP32 home-automation hardware controlling a lamp from a phone app',
+    stack: ['ESP32', 'MQTT', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Flutter', 'KiCad'],
+    href: 'https://github.com/AnjalSubedi/IOT-based-Home-Automation-Energy-Monitoring-System',
+    accent: '#2456c8',
+    sketch: 'home',
   },
   {
     index: '03',
@@ -125,9 +125,8 @@ const PROJECTS: Project[] = [
     ],
     stack: ['Arduino', 'C++', 'PID Control', 'Pathfinding', 'PCB Design'],
     href: 'https://github.com/aabiskarregmi/micromouse',
-    accent: '#38bdf8',
-    image: '/projects/micromouse.jpg',
-    imageAlt: 'Micromouse robot with custom PCB, Arduino controller and sensor array',
+    accent: '#0f766e',
+    sketch: 'mouse',
   },
 ];
 
@@ -173,6 +172,91 @@ const TIMELINE = [
     detail: 'Built the award-winning Micromouse robot and coordinated a 15-day Rainy Session robotics workshop.',
   },
 ];
+
+/* Hand-drawn project sketches (inline SVG, pen on paper) */
+function Sketch({ kind }: { kind: Project['sketch'] }) {
+  const common = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 3,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+  return (
+    <svg className={`project-sketch sketch-${kind}`} viewBox="0 0 320 190" role="img"
+      aria-label={kind === 'helmet' ? 'Hand-drawn sketch of a smart safety helmet' : kind === 'home' ? 'Hand-drawn sketch of a smart home with a phone' : 'Hand-drawn sketch of a micromouse robot in a maze'}>
+      {kind === 'helmet' && (
+        <g {...common}>
+          <path d="M70 128 C66 74 104 38 160 36 C218 38 254 76 250 128" />
+          <path d="M52 130 C110 120 212 120 268 130 C262 143 238 148 160 148 C82 148 58 143 52 130 Z" />
+          <path d="M112 118 C116 82 134 58 160 48" strokeDasharray="2 8" />
+          <path d="M160 36 C160 24 168 18 178 16" />
+          <circle cx="184" cy="15" r="5" />
+          <path d="M96 164 h34 M190 164 h34" />
+          <path d="M126 164 c10-14 18 14 28 0 c8-11 14 8 22 0" stroke="#e11d48" />
+          <path d="M238 62 l18-14 M246 78 l22-6" stroke="#e11d48" />
+          <text x="196" y="34" className="sketch-note">SOS!</text>
+          <text x="42" y="182" className="sketch-note">vitals + fall alert</text>
+        </g>
+      )}
+      {kind === 'home' && (
+        <g {...common}>
+          <path d="M52 104 L132 40 L214 104" />
+          <path d="M72 92 V158 H194 V92" />
+          <path d="M118 158 V118 h30 v40" />
+          <path d="M88 104 h18 M162 104 h18" />
+          <circle cx="97" cy="122" r="9" stroke="#eab308" />
+          <path d="M97 104 v-6 M82 112 l-5-5 M112 112 l5-5" stroke="#eab308" />
+          <rect x="228" y="58" width="52" height="96" rx="10" transform="rotate(4 254 106)" />
+          <path d="M246 140 h18" />
+          <path d="M254 82 c-10 14-14 20-14 27 a14 14 0 0 0 28 0 c0-7-4-13-14-27 Z" stroke="#e11d48" />
+          <path d="M196 84 C210 76 218 76 230 82" strokeDasharray="2 7" />
+          <text x="52" y="182" className="sketch-note">lights · AC · energy</text>
+        </g>
+      )}
+      {kind === 'mouse' && (
+        <g {...common}>
+          <path d="M36 164 V36 H150 M36 100 H104 V164 M150 36 V84 H238 M238 36 V132 H286 M286 84 H196 V164 H104" opacity="0.55" />
+          <path d="M58 146 C96 146 96 118 128 118 C160 118 160 146 196 146" stroke="#0f766e" strokeDasharray="3 8" />
+          <g transform="rotate(-4 212 128)">
+            <rect x="178" y="106" width="68" height="42" rx="12" />
+            <circle cx="196" cy="152" r="10" />
+            <circle cx="230" cy="152" r="10" />
+            <circle cx="200" cy="122" r="4" fill="currentColor" />
+            <circle cx="224" cy="122" r="4" fill="currentColor" />
+            <path d="M212 106 V88 M198 88 h28" />
+          </g>
+          <path d="M252 96 l14-10 M258 112 h18" stroke="#e11d48" />
+          <text x="40" y="26" className="sketch-note">find the centre →</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06 0 2.14 0 1.07-.01 1.93-.01 2.19 0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" /></svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+  );
+}
 
 function SectionHeading({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: string; lead?: string }) {
   return (
@@ -326,9 +410,7 @@ export default function App() {
                       <span className="project-index" aria-hidden="true">{project.index}</span>
                       <span className="project-kind">{project.kind}</span>
                     </div>
-                    {project.image && (
-                      <img className="project-image" src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
-                    )}
+                    <Sketch kind={project.sketch} />
                     <h3>{project.name}</h3>
                     <p className="project-summary">{project.summary}</p>
                     <ul className="tick-list">
@@ -341,8 +423,8 @@ export default function App() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
-                      View on GitHub ↗
+                    <a className="icon-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`}>
+                      <GitHubIcon />
                     </a>
                   </article>
                 </TiltCard>
@@ -428,17 +510,17 @@ export default function App() {
               Robotics, IoT, embedded systems, or turning e-waste into products people love — I’m in Pokhara,
               Nepal, and I reply to serious messages.
             </p>
+            <ul className="social-list" aria-label="Contact and social profiles">
+              <li><a href={LINKS.email} aria-label="Email Aabiskar"><MailIcon /></a></li>
+              <li><a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon /></a></li>
+              <li><a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a></li>
+              <li><a href={LINKS.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a></li>
+            </ul>
             <div className="hero-actions contact-actions">
-              <a className="button button-primary" href={LINKS.email}>aabiskarregmi3@gmail.com</a>
               <a className="button button-ghost" href={LINKS.dhruva} target="_blank" rel="noreferrer">
                 Dhruva Tech ↗
               </a>
             </div>
-            <ul className="social-list" aria-label="Social profiles">
-              <li><a href={LINKS.github} target="_blank" rel="noreferrer">GitHub<span>@aabiskarregmi</span></a></li>
-              <li><a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn<span>@aabiskarregmi</span></a></li>
-              <li><a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram<span>@aabiskar_._regmi</span></a></li>
-            </ul>
           </div>
         </section>
       </main>
