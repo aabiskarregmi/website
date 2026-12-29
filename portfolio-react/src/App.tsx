@@ -308,58 +308,91 @@ export default function App() {
     };
     resize();
     window.addEventListener('resize', resize);
-    type P = { x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; spark: boolean };
+    type P = { x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; spark: boolean; seed: number };
     const parts: P[] = [];
-    const spawn = (intensity: number) => {
-      const n = Math.round(2 + intensity * 7);
+    const tongues = Array.from({ length: 26 }, () => Math.random());
+    const spawn = (intensity: number, time: number) => {
+      const n = Math.round(6 + intensity * 16);
       for (let i = 0; i < n; i++) {
-        const spark = Math.random() < 0.12;
+        const spark = Math.random() < 0.07;
+        const ti = Math.floor(Math.random() * tongues.length);
+        const clusterX = (ti / tongues.length) * w + Math.sin(time * 0.0011 + ti * 1.7) * 26;
+        const x = Math.random() < 0.82
+          ? clusterX + (Math.random() - 0.5) * (w / tongues.length) * 1.5
+          : Math.random() * w;
         parts.push({
-          x: Math.random() * w,
-          y: h + 10,
-          vx: (Math.random() - 0.5) * (spark ? 1.6 : 0.7),
-          vy: -(1.1 + Math.random() * 2.2) * (0.55 + intensity),
-          r: spark ? 1 + Math.random() * 1.8 : 16 + Math.random() * 42,
+          x,
+          y: h + 16,
+          vx: (Math.random() - 0.5) * (spark ? 2.2 : 0.5),
+          vy: -(1.6 + Math.random() * 3.1) * (0.5 + intensity * 1.05),
+          r: spark ? 0.8 + Math.random() * 1.6 : 22 + Math.random() * 52,
           life: 0,
-          max: spark ? 70 + Math.random() * 70 : 46 + Math.random() * 46,
+          max: spark ? 80 + Math.random() * 90 : 52 + Math.random() * 52,
           spark,
+          seed: Math.random() * 1000,
         });
       }
     };
-    const frame = () => {
+    const frame = (time: number) => {
       const burn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--burn')) || 0;
-      const intensity = 0.18 + burn * 0.82;
-      spawn(intensity);
+      const intensity = 0.22 + burn * 0.78;
+      spawn(intensity, time);
       ctx.clearRect(0, 0, w, h);
+      // soft flame body
       ctx.globalCompositeOperation = 'lighter';
+      ctx.filter = 'blur(7px)';
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];
         p.life++;
-        p.x += p.vx + Math.sin((p.life + p.y) * 0.045) * 0.9;
+        const sway = Math.sin(time * 0.004 + p.seed) * 1.15 + Math.sin(p.y * 0.02 + p.seed) * 0.8;
+        p.x += p.vx + sway;
         p.y += p.vy;
-        p.vy *= 0.995;
+        p.vy *= 0.994;
         const t = p.life / p.max;
-        if (t >= 1 || p.y < -60) { parts.splice(i, 1); continue; }
+        if (t >= 1 || p.y < -80) { parts.splice(i, 1); continue; }
+        if (p.spark) continue;
+        const r = p.r * (1 - t * 0.8) * (0.45 + intensity * 0.85);
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        const a = (0.20 * (1 - t) + 0.02) * (0.35 + intensity * 0.85);
+        if (t < 0.25) {
+          g.addColorStop(0, `rgba(255, 250, 225, ${a * 1.7})`);
+          g.addColorStop(0.3, `rgba(255, 205, 90, ${a * 1.25})`);
+          g.addColorStop(0.65, `rgba(255, 120, 30, ${a * 0.8})`);
+        } else {
+          g.addColorStop(0, `rgba(255, 190, 80, ${a * 1.15})`);
+          g.addColorStop(0.4, `rgba(240, 100, 24, ${a * 0.85})`);
+          g.addColorStop(0.75, `rgba(170, 45, 10, ${a * 0.5})`);
+        }
+        g.addColorStop(1, 'rgba(90, 20, 4, 0)');
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, r * 0.62, r * 1.45, sway * 0.06, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      // bright cores + sparks, unblurred
+      ctx.filter = 'none';
+      for (const p of parts) {
+        const t = p.life / p.max;
         if (p.spark) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * (1 - t * 0.6), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, ${170 + Math.round(60 * (1 - t))}, 60, ${0.9 * (1 - t)})`;
+          ctx.arc(p.x, p.y, p.r * (1 - t * 0.5), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, ${185 + Math.round(55 * (1 - t))}, 80, ${0.95 * (1 - t)})`;
+          ctx.shadowColor = 'rgba(255,150,40,0.9)';
+          ctx.shadowBlur = 8;
           ctx.fill();
-        } else {
-          const r = p.r * (1 - t * 0.75) * (0.5 + intensity * 0.7);
+          ctx.shadowBlur = 0;
+        } else if (t < 0.3) {
+          const r = p.r * 0.34 * (1 - t) * (0.45 + intensity * 0.85);
           const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-          const a = 0.16 * (1 - t) * intensity + 0.03;
-          g.addColorStop(0, `rgba(255, 236, 170, ${a * 1.5})`);
-          g.addColorStop(0.35, `rgba(255, 160, 50, ${a})`);
-          g.addColorStop(0.7, `rgba(230, 80, 18, ${a * 0.65})`);
-          g.addColorStop(1, 'rgba(120, 30, 5, 0)');
+          g.addColorStop(0, `rgba(255,255,240,${0.35 * (1 - t / 0.3) * intensity})`);
+          g.addColorStop(1, 'rgba(255,190,70,0)');
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y, r * 0.72, r * 1.25, 0, 0, Math.PI * 2);
+          ctx.ellipse(p.x, p.y, r * 0.7, r * 1.5, 0, 0, Math.PI * 2);
           ctx.fillStyle = g;
           ctx.fill();
         }
       }
-      if (parts.length > 900) parts.splice(0, parts.length - 900);
+      if (parts.length > 1400) parts.splice(0, parts.length - 1400);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

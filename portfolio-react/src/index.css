@@ -455,3 +455,7 @@ body {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 66;
   pointer-events: none; mix-blend-mode: screen;
 }
+
+/* subtler char edge so the canvas flames carry it */
+.burn-edge { opacity: calc(0.16 + var(--burn) * 0.5); height: calc(18px + var(--burn) * 120px); }
+.flame-canvas { height: 55vh; }
