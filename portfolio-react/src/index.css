@@ -421,3 +421,20 @@ body::before, body::after {
 .brand small { color: #ffb066; }
 .site-footer { border-top: 2px solid rgba(150, 66, 18, 0.5); }
 @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+
+/* fire creeps up from the bottom as you scroll */
+:root { --burn: 0; }
+.burn-edge {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 65; pointer-events: none;
+  height: calc(26px + var(--burn) * 190px);
+  background:
+    radial-gradient(120px 46px at 12% 100%, rgba(255, 120, 26, 0.75), transparent 70%),
+    radial-gradient(160px 58px at 38% 102%, rgba(255, 150, 40, 0.65), transparent 72%),
+    radial-gradient(130px 50px at 64% 100%, rgba(255, 110, 22, 0.72), transparent 70%),
+    radial-gradient(170px 62px at 88% 102%, rgba(255, 140, 36, 0.62), transparent 72%),
+    linear-gradient(to top, rgba(10, 6, 3, 0.97) 0%, rgba(46, 24, 10, 0.92) 30%, rgba(140, 62, 16, 0.62) 58%, rgba(255, 130, 36, 0.30) 80%, transparent 100%);
+  clip-path: polygon(0 34%, 5% 22%, 11% 32%, 18% 18%, 26% 30%, 34% 16%, 43% 28%, 51% 15%, 59% 27%, 67% 17%, 75% 29%, 83% 16%, 91% 28%, 96% 20%, 100% 30%, 100% 100%, 0 100%);
+  opacity: calc(0.35 + var(--burn) * 0.65);
+  animation: ember-flicker 2.4s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) { .burn-edge { animation: none; } }

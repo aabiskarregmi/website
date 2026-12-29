@@ -273,8 +273,29 @@ function SectionHeading({ id, eyebrow, title, lead }: { id: string; eyebrow: str
 export default function App() {
   useReveal();
 
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      document.documentElement.style.setProperty('--burn', progress.toFixed(3));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
     <div className="site">
+      <div className="burn-edge" aria-hidden="true" />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
