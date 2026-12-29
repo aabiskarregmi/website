@@ -293,9 +293,83 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('.flame-canvas');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w = 0; let h = 0; let raf = 0;
+    const resize = () => {
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      w = window.innerWidth; h = Math.round(window.innerHeight * 0.55);
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    type P = { x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; spark: boolean };
+    const parts: P[] = [];
+    const spawn = (intensity: number) => {
+      const n = Math.round(2 + intensity * 7);
+      for (let i = 0; i < n; i++) {
+        const spark = Math.random() < 0.12;
+        parts.push({
+          x: Math.random() * w,
+          y: h + 10,
+          vx: (Math.random() - 0.5) * (spark ? 1.6 : 0.7),
+          vy: -(1.1 + Math.random() * 2.2) * (0.55 + intensity),
+          r: spark ? 1 + Math.random() * 1.8 : 16 + Math.random() * 42,
+          life: 0,
+          max: spark ? 70 + Math.random() * 70 : 46 + Math.random() * 46,
+          spark,
+        });
+      }
+    };
+    const frame = () => {
+      const burn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--burn')) || 0;
+      const intensity = 0.18 + burn * 0.82;
+      spawn(intensity);
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life++;
+        p.x += p.vx + Math.sin((p.life + p.y) * 0.045) * 0.9;
+        p.y += p.vy;
+        p.vy *= 0.995;
+        const t = p.life / p.max;
+        if (t >= 1 || p.y < -60) { parts.splice(i, 1); continue; }
+        if (p.spark) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (1 - t * 0.6), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, ${170 + Math.round(60 * (1 - t))}, 60, ${0.9 * (1 - t)})`;
+          ctx.fill();
+        } else {
+          const r = p.r * (1 - t * 0.75) * (0.5 + intensity * 0.7);
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          const a = 0.16 * (1 - t) * intensity + 0.03;
+          g.addColorStop(0, `rgba(255, 236, 170, ${a * 1.5})`);
+          g.addColorStop(0.35, `rgba(255, 160, 50, ${a})`);
+          g.addColorStop(0.7, `rgba(230, 80, 18, ${a * 0.65})`);
+          g.addColorStop(1, 'rgba(120, 30, 5, 0)');
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, r * 0.72, r * 1.25, 0, 0, Math.PI * 2);
+          ctx.fillStyle = g;
+          ctx.fill();
+        }
+      }
+      if (parts.length > 900) parts.splice(0, parts.length - 900);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+  }, []);
+
   return (
     <div className="site">
       <div className="burn-edge" aria-hidden="true" />
+      <canvas className="flame-canvas" aria-hidden="true" />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
