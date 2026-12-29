@@ -1,11 +1,11 @@
 {
-  "name": "Aabiskar Regmi - Portfolio",
+  "name": "Aabiskar Regmi \u2014 Co-founder, Dhruva Tech",
   "short_name": "Aabiskar",
-  "description": "Computer Engineer | Robotics & IoT Developer",
+  "description": "Co-founder of Dhruva Tech. Robotics, IoT and embedded systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ef4444",
+  "background_color": "#050b14",
+  "theme_color": "#050b14",
   "orientation": "portrait-primary",
   "icons": [
     {
