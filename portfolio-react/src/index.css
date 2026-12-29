@@ -382,3 +382,42 @@ h1, h2, .brand, .panel h3, .project-card h3, .timeline h3,
   padding: clamp(1.8rem, 4vw, 3rem);
   clip-path: polygon(1% 2.4%, 18% 0.7%, 38% 1.6%, 58% 0.5%, 78% 1.4%, 98.6% 2.2%, 99.4% 30%, 98.8% 58%, 99.5% 96.8%, 80% 99.1%, 58% 98.3%, 36% 99.3%, 16% 98.5%, 1.2% 97.4%, 0.3% 66%, 1% 36%);
 }
+
+/* ── Burning paper ────────────────────────────────────── */
+body {
+  background:
+    radial-gradient(ellipse 82% 62% at 50% 42%, transparent 52%, rgba(43, 24, 10, 0.72) 88%, rgba(18, 10, 5, 0.95) 100%),
+    radial-gradient(300px 200px at 4% 8%, rgba(30, 16, 7, 0.75), rgba(160, 70, 20, 0.28) 55%, transparent 72%),
+    radial-gradient(360px 260px at 97% 88%, rgba(26, 14, 6, 0.8), rgba(180, 80, 22, 0.30) 55%, transparent 74%),
+    radial-gradient(200px 150px at 92% 6%, rgba(40, 22, 9, 0.6), rgba(200, 100, 30, 0.22) 58%, transparent 74%),
+    radial-gradient(170px 130px at 8% 94%, rgba(36, 20, 8, 0.65), rgba(190, 90, 26, 0.24) 58%, transparent 74%),
+    radial-gradient(90px 70px at 22% 38%, rgba(60, 34, 14, 0.28), transparent 70%),
+    radial-gradient(70px 55px at 84% 55%, rgba(60, 34, 14, 0.25), transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--rule) 33px, var(--rule) 34px),
+    linear-gradient(160deg, #efdfba 0%, #e2c892 45%, #d3af72 100%);
+  background-attachment: fixed;
+}
+body::before, body::after {
+  width: clamp(26px, 6vw, 74px);
+  background: linear-gradient(90deg, rgba(12, 7, 3, 0.96) 0%, rgba(52, 28, 11, 0.85) 34%, rgba(150, 66, 18, 0.55) 58%, rgba(255, 140, 40, 0.28) 76%, transparent 100%);
+  animation: ember-flicker 3.2s ease-in-out infinite alternate;
+}
+@keyframes ember-flicker {
+  from { opacity: 0.82; filter: brightness(0.92); }
+  40% { opacity: 1; filter: brightness(1.14); }
+  to { opacity: 0.9; filter: brightness(1.02); }
+}
+.hero-content, .contact-inner, .panel, .project-card {
+  box-shadow: inset 0 0 46px rgba(120, 62, 18, 0.28), inset 0 0 10px rgba(70, 38, 12, 0.22);
+}
+.site-header {
+  background: linear-gradient(180deg, rgba(38, 22, 10, 0.92), rgba(84, 52, 24, 0.88));
+  border-bottom: 2px solid rgba(255, 140, 40, 0.45);
+  color: #f3e5c3;
+}
+.site-header .brand, .site-header nav a { color: #f3e5c3; }
+.site-header nav a:hover { color: #ffb066; }
+.site-header nav .nav-cta { color: #ffb066; border-color: #ffb066; }
+.brand small { color: #ffb066; }
+.site-footer { border-top: 2px solid rgba(150, 66, 18, 0.5); }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
