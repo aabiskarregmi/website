@@ -459,3 +459,16 @@ body {
 /* subtler char edge so the canvas flames carry it */
 .burn-edge { opacity: calc(0.16 + var(--burn) * 0.5); height: calc(18px + var(--burn) * 120px); }
 .flame-canvas { height: 55vh; }
+
+/* ── No flames, plain paper header ────────────────────── */
+.burn-edge, .flame-canvas { display: none; }
+body::before, body::after { animation: none; opacity: 0.55; }
+.site-header {
+  background: rgba(253, 252, 244, 0.92);
+  border-bottom: 1.5px solid rgba(90, 64, 35, 0.3);
+  color: var(--ink);
+}
+.site-header .brand, .site-header nav a { color: var(--ink); }
+.site-header nav a:hover { color: var(--pen); }
+.site-header nav .nav-cta { color: var(--pen); border-color: var(--pen); }
+.brand small { color: var(--pen); }
